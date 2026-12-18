@@ -27,6 +27,7 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version = "1.7.8" }
 
 lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version = "2.11.1"}
 lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version = "2.11.1"}
@@ -35,7 +36,7 @@ navigation-compose = { module = "androidx.navigation:navigation-compose", versio
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom"}
 firebase-firestore = { module = "com.google.firebase:firebase-firestore"}
 firebase-analytics = { module = "com.google.firebase:firebase-analytics"}
-coroutines-play-service = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-service", version.ref = "coroutines-play-service"}
+coroutines-play-service = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines-play-service"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
