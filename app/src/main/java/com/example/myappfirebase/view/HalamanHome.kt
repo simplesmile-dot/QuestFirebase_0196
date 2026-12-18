@@ -113,7 +113,7 @@ fun HomeBody(
 fun LoadingScreen(modifier: Modifier = Modifier) {
     Image(
         modifier = modifier.size(200.dp),
-        painter = painterResource(R.drawable.dom),
+        painter = painterResource(R.drawable.image),
         contentDescription = stringResource(R.string.loading)
     )
 }
