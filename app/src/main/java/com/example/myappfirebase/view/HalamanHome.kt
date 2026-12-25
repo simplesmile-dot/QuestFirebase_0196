@@ -3,6 +3,7 @@ package com.example.myappfirebase.view
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -73,9 +74,9 @@ fun HomeScreen(
         }
     ) { innerPadding ->
         HomeBody(
-            statusUISiswa = viewModel.statusUISiswa,
+            statusUiSiswa = viewModel.statusUiSiswa,
             onItemClick = navigateToItemUpdate,
-            retryAction = viewModel::getDataSiswa,
+            retryAction = viewModel::loadSiswa,
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
@@ -85,7 +86,7 @@ fun HomeScreen(
 
 @Composable
 fun HomeBody(
-    statusUISiswa: StatusUISiswa,
+    statusUiSiswa: StatusUiSiswa,
     onItemClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
@@ -94,14 +95,14 @@ fun HomeBody(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {
-        when (statusUISiswa) {
-            is StatusUISiswa.Loading -> LoadingScreen()
-            is StatusUISiswa.Success -> DaftarSiswa(
-                itemSiswa = statusUISiswa.siswa,
+        when (statusUiSiswa) {
+            is StatusUiSiswa.Loading -> LoadingScreen()
+            is StatusUiSiswa.Success -> DaftarSiswa(
+                itemSiswa = statusUiSiswa.siswa,
                 onItemClick = { onItemClick(it.id.toInt()) },
                 modifier = Modifier.fillMaxWidth()
             )
-            is StatusUISiswa.Error -> ErrorScreen(
+            is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
                 modifier = Modifier.fillMaxSize()
             )
@@ -116,7 +117,7 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center
     ) {
         Image(
-            painter = painterResource(R.drawable.loading_img),
+            painter = painterResource(R.drawable.image),
             contentDescription = stringResource(R.string.loading)
         )
     }
