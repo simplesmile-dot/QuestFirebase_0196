@@ -13,7 +13,7 @@ import com.example.myappfirebase.repositori.RepositorySiswa
 import kotlinx.coroutines.launch
 import kotlinx.serialization.InternalSerializationApi
 import java.io.IOException
-
+import com.example.myappfirebase.view.route.DestinasiDetail
 sealed interface StatusUIDetail {
     data class Success(val satusiswa: Siswa?) : StatusUIDetail
     object Error : StatusUIDetail
