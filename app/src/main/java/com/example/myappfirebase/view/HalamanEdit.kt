@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myappfirebase.R
+import com.example.myappfirebase.modeldata.UIStateSiswa
+import com.example.myappfirebase.view.route.DestinasiEdit
 import com.example.myappfirebase.viewmodel.EditViewModel
 import com.example.myappfirebase.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
@@ -32,8 +34,9 @@ fun EditSiswaScreen(
         modifier = modifier
     ) { innerPadding ->
         val coroutineScope = rememberCoroutineScope()
+        val uiState: UIStateSiswa = viewModel.uiStateSiswa
         EntrySiswaBody(
-            uiStateSiswa = viewModel.uiStateSiswa,
+            uiStateSiswa = uiState,
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
