@@ -38,6 +38,7 @@ import com.example.myappfirebase.viewmodel.DetailViewModel
 import com.example.myappfirebase.viewmodel.PenyediaViewModel
 import com.example.myappfirebase.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
+import com.example.myappfirebase.view.route.DestinasiDetail
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailSiswaScreen(
